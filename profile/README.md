@@ -10,7 +10,7 @@ Agents, not just humans, are becoming the primary operators reading, writing, an
 
 | Repository | Description |
 | :--- | :--- |
-| [**`grantbound`**](https://github.com/Grantbound/grantbound) | **`@grantbound/core`**: Dependency-free capability & permission protocol runtime with deny-by-default policy evaluation, authorized views, field redaction, cryptographically bound confirmations (`prepare()` / `execute()`), delegations, reversible receipts, and MCP JSON-RPC mapping. |
+| [**`grantbound`**](https://github.com/Grantbound/grantbound) | **`@grantbound/core` (TypeScript) & `grantbound` (Python)**: Dependency-free capability & permission protocol runtimes (Node.js 22.5+ & Python 3.11+) with deny-by-default policy evaluation, authorized views, field redaction, cryptographically bound confirmations (`prepare()` / `execute()`), delegations, hash-chained reversible receipts, MCP 2025 JSON-RPC mapping, and shared SQLite/PostgreSQL persistence. |
 | [**`agent-harness`**](https://github.com/Grantbound/agent-harness) | **Grantbound Agent Harness**: Capability-governed coding agent CLI (`grantbound` / `gb`), Ink TUI, and Studio (PWA & Electron Desktop) with hardened workspace jailing, encrypted secret vault, and cross-restart undo. |
 | [**`workforce`**](https://github.com/Grantbound/workforce) | **Grantbound Workforce**: Open-source, firewall-ready AI coworker platform scaling from a single Mac mini to multi-tenant enterprise VPCs, with per-bot isolated computers, deterministic Priority-50 external-input guardrails, multiplayer rooms, and BYOM routing. |
 
@@ -18,10 +18,10 @@ Agents, not just humans, are becoming the primary operators reading, writing, an
 
 ## Core Principles
 
-- **Single Authorization Boundary**: Every read, write, shell command, browser action, connector call, and bot-to-bot handoff executes through `@grantbound/core` (`denyByDefault()`).
+- **Single Authorization Boundary**: Every read, write, shell command, browser action, connector call, and bot-to-bot handoff executes through Grantbound Core (`denyByDefault()` / `deny_by_default()`).
 - **Priority-50 External-Input Guardrails**: Once untrusted external content enters a run, high-risk capabilities and delegations deterministically escalate to `human_review`.
 - **Cryptographic Confirmations & Reversible Receipts**: Guarded actions bind to keyed input hashes and subject-bound action tokens, emitting tamper-evident, reversible audit receipts.
-- **100% Open Source & Self-Hostable**: Zero proprietary runtime dependencies. Runs locally on Node.js 22.5+ (`node:sqlite`) or behind your firewall on PostgreSQL, S3-compatible storage, and BYOM inference.
+- **100% Open Source & Self-Hostable**: Zero proprietary runtime dependencies. Runs locally on Node.js 22.5+ (`node:sqlite`) or Python 3.11+ (`sqlite3`), or behind your firewall on PostgreSQL, S3-compatible storage, and BYOM inference.
 
 ---
 
